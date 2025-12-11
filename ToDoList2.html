@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fantastic To Do List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-light: #fff;
+            --secondary-light: #f3f3f9;
+            --accent-light: #7227f3;
+            --accent-light-shade: #ac94ff;
+            --text-light: #222;
+            --done-light: #9AD863;
+            --primary-dark: #1a1a24;
+            --secondary-dark: #26263A;
+            --accent-dark: #5C2E91;
+            --accent-dark-shade: #b47aff;
+            --text-dark: #fff;
+            --done-dark: #34d48e;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            transition: background 0.4s, color 0.4s;
+        }
+        .container {
+            max-width: 410px;
+            margin: 3rem auto;
+            background: var(--secondary-light);
+            padding: 2rem 2rem 1.5rem 2rem;
+            border-radius: 22px;
+            box-shadow: 0 6px 36px rgba(140,90,250,0.13);
+            transition: background 0.4s, color 0.4s;
+        }
+        h1 {
+            letter-spacing: 1px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--accent-light);
+            margin-bottom: 1.35rem;
+        }
+        .todo-form {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .todo-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0.8rem 1.1rem;
+            font-size: 1em;
+            border-radius: 12px;
+            box-shadow: 0 1px 7px rgba(112,0,255,.03);
+            background: var(--primary-light);
+            color: var(--text-light);
+            transition: background 0.3s;
+        }
+        .todo-add {
+            background: var(--accent-light);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            border-radius: 11px;
+            padding: 0.82rem 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 0 13px rgba(112,0,255,0.09);
+            transition: background 0.2s;
+        }
+        .todo-add:hover {
+            background: var(--accent-light-shade);
+        }
+        ul.todo-list {
+            list-style: none;
+            margin: 1.3rem 0 0 0;
+            padding: 0;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            background: var(--primary-light);
+            margin-bottom: 0.7rem;
+            border-radius: 11px;
+            box-shadow: 0 2px 12px rgba(115, 81, 254, 0.09);
+            padding: 0.8rem 1rem 0.8rem 0.8rem;
+            transition: background 0.3s;
+        }
+        .todo-checkbox {
+            accent-color: var(--accent-light);
+            width: 22px;
+            height: 22px;
+            margin-right: 1.1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: accent-color 0.4s;
+        }
+        .todo-text {
+            flex: 1;
+            font-size: 1.09em;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--text-light);
+            transition: color 0.3s;
+            word-break: break-all;
+        }
+        .todo-item.done .todo-text {
+            text-decoration: underline wavy var(--done-light);
+            color: var(--done-light);
+            opacity: 0.7;
+        }
+        .todo-delete {
+            margin-left: 0.85rem;
+            background: transparent;
+            border: none;
+            color: #c0b7e9;
+            font-size: 1.35em;
+            cursor: pointer;
+            padding: 0.07em 0.19em;
+            border-radius: 4px;
+            transition: background 0.22s, color 0.3s;
+        }
+        .todo-delete:hover {
+            background: var(--accent-light);
+            color: #fff;
+        }
+        @media (max-width: 500px) {
+            .container {
+                margin: 1.7rem 5vw;
+                padding: 1.3rem 0.3rem 1rem 0.3rem;
+            }
+        }
+        /* Dark Mode Theme */
+        body[data-theme='dark'] {
+            background: linear-gradient(135deg, #23144b 0%, #38256c 100%);
+        }
+        body[data-theme='dark'] .container {
+            background: var(--secondary-dark);
+        }
+        body[data-theme='dark'] h1 {
+            color: var(--accent-dark-shade);
+        }
+        body[data-theme='dark'] .todo-input,
+        body[data-theme='dark'] .todo-item {
+            background: var(--primary-dark);
+            color: var(--text-dark);
+        }
+        body[data-theme='dark'] .todo-text {
+            color: var(--text-dark);
+        }
+        body[data-theme='dark'] .todo-item.done .todo-text {
+            text-decoration: underline wavy var(--done-dark);
+            color: var(--done-dark);
+        }
+        body[data-theme='dark'] .todo-delete {
+            color: #a885dd;
+        }
+        body[data-theme='dark'] .todo-checkbox {
+            accent-color: var(--accent-dark-shade);
+        }
+        body[data-theme='dark'] .todo-add {
+            background: var(--accent-dark);
+        }
+        body[data-theme='dark'] .todo-add:hover {
+            background: var(--accent-dark-shade);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 To Do List</h1>
+        <form class="todo-form" id="todoForm" autocomplete="off">
+            <input class="todo-input" id="todoInput" type="text" placeholder="Add a new task...">
+            <button type="submit" class="todo-add">Add</button>
+        </form>
+        <ul class="todo-list" id="todoList"></ul>
+    </div>
+    <script>
+    // Theme logic: auto Dark at night, Light at day
+    function setAutoTheme() {
+        const hour = new Date().getHours();
+        // Night: 18 - 6
+        const isNight = (hour >= 18 || hour < 6);
+        document.body.setAttribute('data-theme', isNight ? 'dark' : 'light');
+    }
+    setAutoTheme();
+    setInterval(setAutoTheme, 30 * 60 * 1000); // update every 30 min
+
+    // ToDo app logic
+    const todoForm = document.getElementById('todoForm');
+    const todoInput = document.getElementById('todoInput');
+    const todoList = document.getElementById('todoList');
+
+    // Persistent storage (localStorage)
+    function getTodos() {
+        try {
+            return JSON.parse(localStorage.getItem('todos_v2')) || [];
+        } catch { return []; }
+    }
+    function saveTodos(todos) {
+        localStorage.setItem('todos_v2', JSON.stringify(todos));
+    }
+    function renderTodos() {
+        todoList.innerHTML = '';
+        const todos = getTodos();
+        todos.forEach((todo, idx) => {
+            const li = document.createElement('li');
+            li.className = 'todo-item' + (todo.done ? ' done' : '');
+            li.setAttribute('data-index', idx);
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'todo-checkbox';
+            checkbox.checked = !!todo.done;
+            checkbox.title = todo.done ? "Mark as not done" : "Mark as done";
+            checkbox.addEventListener('change', () => {
+                toggleDone(idx);
+            });
+
+            const span = document.createElement('span');
+            span.className = 'todo-text';
+            span.textContent = todo.text;
+
+            const del = document.createElement('button');
+            del.className = 'todo-delete';
+            del.title = "Delete";
+            del.innerHTML = "&#10006;";
+            del.addEventListener('click', () => {
+                deleteTodo(idx);
+            });
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(del);
+            todoList.appendChild(li);
+        });
+    }
+    function addTodo(text) {
+        if (!text.trim()) return;
+        const todos = getTodos();
+        todos.push({ text, done: false });
+        saveTodos(todos);
+        renderTodos();
+    }
+    function toggleDone(idx) {
+        const todos = getTodos();
+        todos[idx].done = !todos[idx].done;
+        saveTodos(todos);
+        renderTodos();
+    }
+    function deleteTodo(idx) {
+        const todos = getTodos();
+        todos.splice(idx, 1);
+        saveTodos(todos);
+        renderTodos();
+    }
+    todoForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const value = todoInput.value;
+        addTodo(value);
+        todoInput.value = '';
+        todoInput.focus();
+    });
+
+    // Init
+    renderTodos();
+    </script>
+</body>
+</html>
